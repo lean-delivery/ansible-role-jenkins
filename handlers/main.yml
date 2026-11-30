@@ -24,6 +24,11 @@
   until: login_page.status == 200
   retries: 60
   delay: 5
+  ignore_errors: true
+  notify:
+    - Show Jenkins logs
+    - Debug Jenkins logs
+    - Fail Jenkins start
 
 - name: Restart Jenkins with HTTPS
   systemd:
@@ -43,3 +48,25 @@
   until: login_page.status == 200
   retries: 60
   delay: 5
+  ignore_errors: true
+  notify:
+    - Show Jenkins logs
+    - Debug Jenkins logs
+    - Fail Jenkins start
+
+- name: Show Jenkins logs
+  ansible.builtin.command: 'cat /var/log/jenkins/jenkins.log'
+  register: jenkins_log
+  changed_when: jenkins_log.rc != 0
+  become: true
+  when: login_page is defined and login_page.status | default(0) != 200
+
+- name: Debug Jenkins logs
+  ansible.builtin.debug:
+    var: jenkins_log.stdout
+  when: login_page is defined and login_page.status | default(0) != 200
+
+- name: Fail Jenkins start
+  ansible.builtin.fail:
+    msg: Jenkins failed to start, see logs above
+  when: login_page is defined and login_page.status | default(0) != 200
