@@ -4,14 +4,7 @@
   service:
     name: jenkins
     state: restarted
-  notify: Wait for Jenkins
-  become: true
-
-- name: Start Jenkins
-  service:
-    name: jenkins
-    state: started
-    enabled: true
+  ignore_errors: true
   notify: Wait for Jenkins
   become: true
 
@@ -24,6 +17,27 @@
   until: login_page.status == 200
   retries: 60
   delay: 5
+  ignore_errors: true
+  notify:
+    - Show Jenkins logs
+    - Debug Jenkins logs
+    - Fail Jenkins start
+
+- name: Show Jenkins logs
+  ansible.builtin.command: 'systemctl status jenkins'
+  register: jenkins_log
+  become: true
+  when: login_page.status != 200
+
+- name: Debug Jenkins logs
+  ansible.builtin.debug:
+    var: jenkins_log.stdout
+  when: login_page.status != 200
+
+- name: Fail Jenkins start
+  ansible.builtin.fail:
+    msg: Jenkins failed to start, see logs above
+  when: login_page.status != 200
 
 - name: Restart Jenkins with HTTPS
   systemd:
@@ -43,3 +57,5 @@
   until: login_page.status == 200
   retries: 60
   delay: 5
+  ignore_errors: true
+
