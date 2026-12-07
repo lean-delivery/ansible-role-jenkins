@@ -6,7 +6,7 @@ Jenkins 2 installation
 ## Summary
 
 This role:
-  - installs jenkins2 on Ubuntu, Centos7, RHEL7
+  - installs Jenkins
   - make minimal configuration (e.g. smtp config, plugins install)
 
 Role tasks
@@ -24,15 +24,11 @@ Role tasks
 Requirements
 ------------
 
- - Minimal Version of the ansible for installation: 2.7
  - **Java 21**
  - **Supported OS**:
-   - CentOS
-     - 8
-   - RHEL
-     - 8
+   - Ubuntu 18.04 - 26.04
+   - CentOS, RHEL 8
    - Amazon Linux 2
-   - Ubuntu 18
    - Debian 9
 
 ## Role Variables
