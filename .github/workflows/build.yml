@@ -21,7 +21,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-  ubuntu-22:
+  ubuntu-22-https:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
@@ -38,7 +38,25 @@ jobs:
         run: |
           ansible-galaxy install -r requirements.yml
           cd ..
-          ansible-playbook ansible-role-jenkins/playbook.yml
+          ansible-playbook ansible-role-jenkins/playbook.yml -e jenkins2_https_enabled=true
+  ubuntu-22-http:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.1.7
+        with:
+          fetch-depth: 0
+      - name: Install ansible
+        run: |
+          sudo apt-add-repository --yes --update ppa:ansible/ansible
+          sudo apt-get update
+          sudo apt-get install ansible -y
+          ansible --version
+      - name: Run playbook
+        run: |
+          ansible-galaxy install -r requirements.yml
+          cd ..
+          ansible-playbook ansible-role-jenkins/playbook.yml -e jenkins2_https_enabled=false
   redhat:
     runs-on: ubuntu-latest
     # Use a Red Hat–compatible container

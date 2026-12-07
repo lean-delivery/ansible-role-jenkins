@@ -4,10 +4,9 @@
     - role: lean_delivery.java
       java_distribution: zulu
       transport: fallback
-      java_major_version: 17
+      java_major_version: 21
       java_package: jdk
     - role: ansible-role-jenkins
-      jenkins2_https_enabled: false
       jenkins2_jcasc_config:
         credentials:
           system:
