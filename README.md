@@ -25,7 +25,7 @@ Requirements
 ------------
 
  - Minimal Version of the ansible for installation: 2.7
- - **Java 17**
+ - **Java 21**
  - **Supported OS**:
    - CentOS
      - 8
@@ -662,7 +662,7 @@ Example Playbook
   roles:
     - role: lean_delivery.java
       java_distribution: openjdk
-      java_major_version: 17
+      java_major_version: 21
       transport: repositories
     - role: lean_delivery.jenkins
 ```

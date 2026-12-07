@@ -39,18 +39,6 @@ jobs:
           ansible-galaxy install -r requirements.yml
           cd ..
           ansible-playbook ansible-role-jenkins/playbook.yml -e jenkins2_https_enabled=true
-      # TEMPORARY: debug Jenkins start failure, remove once fixed
-      - name: Debug Jenkins service failure
-        if: failure()
-        run: |
-          sudo systemctl status jenkins.service --no-pager -l || true
-          sudo journalctl -xeu jenkins.service --no-pager -n 200 || true
-          sudo ls -la /var/log/jenkins/ || true
-          sudo tail -n 200 /var/log/jenkins/jenkins.log || true
-          sudo systemctl cat jenkins.service || true
-          sudo cat /etc/default/jenkins || true
-          java -version || true
-          sudo ss -ltnp || true
   ubuntu-22-http:
     runs-on: ubuntu-22.04
     steps:
@@ -69,18 +57,6 @@ jobs:
           ansible-galaxy install -r requirements.yml
           cd ..
           ansible-playbook ansible-role-jenkins/playbook.yml -e jenkins2_https_enabled=false
-      # TEMPORARY: debug Jenkins start failure, remove once fixed
-      - name: Debug Jenkins service failure
-        if: failure()
-        run: |
-          sudo systemctl status jenkins.service --no-pager -l || true
-          sudo journalctl -xeu jenkins.service --no-pager -n 200 || true
-          sudo ls -la /var/log/jenkins/ || true
-          sudo tail -n 200 /var/log/jenkins/jenkins.log || true
-          sudo systemctl cat jenkins.service || true
-          sudo cat /etc/default/jenkins || true
-          java -version || true
-          sudo ss -ltnp || true
   redhat:
     runs-on: ubuntu-latest
     # Use a Red Hat–compatible container
