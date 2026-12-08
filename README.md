@@ -65,6 +65,8 @@ Requirements
      default: `5`
   - `jenkins2_config_enable_access_log` - Whether to enable access logging or not.   
      default: `no`
+  - `jenkins2_config_enable_log_file` - Write Jenkins log to `/var/log/jenkins/jenkins.log` instead of journald only.   
+     default: `true`
   - `jenkins2_config_handler_max` - Maximum number of HTTP worker threads.   
      default: `100`
   - `jenkins2_config_handler_idle` - Maximum number of idle HTTP worker threads.   
