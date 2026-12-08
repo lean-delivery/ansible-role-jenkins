@@ -34,9 +34,13 @@ Environment="JENKINS_WAR=/usr/share/java/jenkins.war"
 Environment="JENKINS_WEBROOT=%C/jenkins/war"
 
 # Location of the Jenkins log. By default, systemd-journald(8) is used.
+{% if jenkins2_config_enable_log_file | bool %}
 # LogsDirectory makes systemd create /var/log/jenkins owned by the service user.
 LogsDirectory=jenkins
 Environment="JENKINS_LOG=%L/jenkins/jenkins.log"
+{% else %}
+#Environment="JENKINS_LOG=%L/jenkins/jenkins.log"
+{% endif %}
 
 # The Java home directory. When left empty, JENKINS_OCMD and PATH are consulted.
 #Environment="JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64"
