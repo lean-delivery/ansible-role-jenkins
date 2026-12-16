@@ -26,10 +26,9 @@ Requirements
 
  - **Java 21**
  - **Supported OS**:
-   - Ubuntu 18.04 - 26.04
-   - CentOS, RHEL 8
-   - Amazon Linux 2
-   - Debian 9
+   - Ubuntu
+   - CentOS, RHEL, Amazon Linux - not tested
+   - Debian - not tested
 
 ## Role Variables
 --------------
