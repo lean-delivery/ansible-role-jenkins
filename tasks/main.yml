@@ -38,6 +38,7 @@
         executable: 'pip{{ ansible_facts.python.version.major }}'
       register: installed_packages
       until: installed_packages is success
+      when: not (ansible_distribution == 'Ubuntu' and ansible_distribution_major_version | int > 22)
 
     - name: Install pip packages
       pip:
