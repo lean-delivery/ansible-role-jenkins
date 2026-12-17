@@ -36,6 +36,15 @@
       register: status
       until: status is succeeded
 
+    - name: Install pip-only python packages
+      pip:
+        name: '{{ jenkins_python_pip_packages }}'
+        state: present
+        executable: 'pip{{ ansible_facts.python.version.major }}'
+      register: pip_status
+      until: pip_status is succeeded
+      when: jenkins_python_pip_packages | default([]) | length > 0
+
     - name: Create group
       group:
         name: '{{ jenkins2_user | default("jenkins") }}'
