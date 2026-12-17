@@ -7,12 +7,16 @@ jenkins_requirements:
   - openssl-devel
   - openssh-clients
   - git
-  - python{{ ansible_facts.python.version.major }}-pip
   - net-tools
   - wget
   - lsof
   - unzip
   - openssl
+
+jenkins_python_packages:
+  - python{{ ansible_facts.python.version.major }}-pyOpenSSL
+  - python{{ ansible_facts.python.version.major }}-jenkins
+  - python{{ ansible_facts.python.version.major }}-lxml
 
 jenkins_rpm_repo_url: >-
   {{ (jenkins2_release_line=='stable')

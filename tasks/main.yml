@@ -29,27 +29,12 @@
       register: status
       until: status is succeeded
 
-    - name: Upgrade pip
-      pip:
-        name:
-          - pip
+    - name: Install python packages
+      package:
+        name: '{{ jenkins_python_packages }}'
         state: present
-        extra_args: --upgrade
-        executable: 'pip{{ ansible_facts.python.version.major }}'
-      register: installed_packages
-      until: installed_packages is success
-      when: not (ansible_distribution == 'Ubuntu' and ansible_distribution_major_version | int > 22)
-
-    - name: Install pip packages
-      pip:
-        name:
-          - pyOpenSSL
-          - python-jenkins
-          - lxml
-        state: present
-        executable: 'pip{{ ansible_facts.python.version.major }}'
-      register: installed_packages
-      until: installed_packages is success
+      register: status
+      until: status is succeeded
 
     - name: Create group
       group:

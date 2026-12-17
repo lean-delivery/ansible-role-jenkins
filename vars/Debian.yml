@@ -2,8 +2,8 @@
 jenkins_config_service_path: /etc/default/jenkins
 jenkins_python_dev_package: >-
   {{ (ansible_facts.python.version.major|int ==3 ) | ternary('python3-dev', 'python-dev') }}
-jenkins_python_pip_package: >-
-  {{ (ansible_facts.python.version.major|int ==3 ) | ternary('python3-pip', 'python-pip') }}
+jenkins_python_prefix: >-
+  {{ (ansible_facts.python.version.major|int == 3) | ternary('python3', 'python') }}
 jenkins_requirements:
   - gcc
   - openssl
@@ -14,8 +14,12 @@ jenkins_requirements:
   - net-tools
   - wget
   - lsof
-  - '{{ jenkins_python_pip_package }}'
   - unzip
+
+jenkins_python_packages:
+  - '{{ jenkins_python_prefix }}-openssl'
+  - '{{ jenkins_python_prefix }}-jenkins'
+  - '{{ jenkins_python_prefix }}-lxml'
 
 jenkins_deb_repo_key: >-
   {{ (jenkins2_release_line=='stable')
