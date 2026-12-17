@@ -79,7 +79,7 @@ jobs:
     runs-on: ubuntu-latest
     # Use a Red Hat–compatible container
     container:
-      image: registry.access.redhat.com/ubi9/ubi:latest
+      image: registry.access.redhat.com/ubi10/ubi:latest
     steps:
       - name: Install ansible
         run: |
