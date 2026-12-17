@@ -14,6 +14,14 @@ jenkins_requirements:
   - unzip
   - openssl
 
+jenkins_python_packages:
+  - python{{ ansible_facts.python.version.major }}-pyOpenSSL
+  - python{{ ansible_facts.python.version.major }}-lxml
+
+# no python-jenkins RPM is available for EL10, so it is installed with pip
+jenkins_python_pip_packages:
+  - python-jenkins
+
 jenkins_rpm_repo_url: >-
   {{ (jenkins2_release_line=='stable')
     | ternary('https://pkg.jenkins.io/redhat-stable',
