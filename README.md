@@ -652,11 +652,6 @@ Example Playbook
     - role: lean_delivery.jenkins
 ```
 
-License
--------
-
-Apache [![License](https://img.shields.io/badge/license-Apache-green.svg?style=flat)](https://raw.githubusercontent.com/lean-delivery/ansible-role-jenkins/master/LICENSE)
-
 Author Information
 ------------------
 
