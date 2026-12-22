@@ -95,21 +95,27 @@ jobs:
           ansible-playbook ansible-role-jenkins/playbook.yml
   redhat:
     runs-on: ubuntu-latest
-    # Use a Red Hat–compatible container
-    container:
-      image: registry.access.redhat.com/ubi10/ubi:latest
+    # Jenkins is a systemd service, and a job container has no running systemd.
+    # Boot a Red Hat container with systemd and run the playbook inside it.
     steps:
-      - name: Install ansible
-        run: |
-          dnf install -y python3 python3-pip git
-          pip3 install ansible
-          ansible --version
       - name: Checkout
         uses: actions/checkout@v4.1.7
         with:
           fetch-depth: 0
+      - name: Start Red Hat container
+        run: |
+          docker run -d --name redhat --privileged \
+            -v "$GITHUB_WORKSPACE:/work/ansible-role-jenkins" \
+            registry.access.redhat.com/ubi10/ubi-init:latest
+          timeout 120 sh -c 'until docker exec redhat test -S /run/systemd/private; do sleep 2; done'
+      - name: Install ansible
+        run: |
+          docker exec redhat dnf install -y python3 python3-pip git
+          docker exec redhat pip3 install ansible
+          docker exec redhat ansible --version
       - name: Run playbook
         run: |
-          ansible-galaxy install -r requirements.yml
-          cd ..
-          ansible-playbook ansible-role-jenkins/playbook.yml
+          docker exec -e ANSIBLE_FORCE_COLOR -w /work/ansible-role-jenkins redhat \
+            ansible-galaxy install -r requirements.yml
+          docker exec -e ANSIBLE_FORCE_COLOR -w /work redhat \
+            ansible-playbook ansible-role-jenkins/playbook.yml
