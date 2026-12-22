@@ -14,6 +14,7 @@
   delay: 3
   until: status is succeeded
   become: true
+  when: not (ansible_distribution == 'Ubuntu' and ansible_distribution_major_version | int >= 26)
 
 - name: Jenkins Repository
   apt_repository:
@@ -25,3 +26,35 @@
   delay: 3
   until: status is succeeded
   become: true
+  when: not (ansible_distribution == 'Ubuntu' and ansible_distribution_major_version | int >= 26)
+
+# apt-key is not available since Ubuntu 26.04, use a keyring file with signed-by
+- name: Jenkins Keyring
+  get_url:
+    url: '{{ jenkins_deb_repo_key }}'
+    dest: /etc/apt/keyrings/jenkins.asc
+    mode: '0644'
+    validate_certs: '{{ jenkins2_key_validate_certs }}'
+  environment:
+    http_proxy: '{{ jenkins2_proxy_url }}'
+    HTTP_PROXY: '{{ jenkins2_proxy_url }}'
+    https_proxy: '{{ jenkins2_proxy_url }}'
+    HTTPS_PROXY: '{{ jenkins2_proxy_url }}'
+  register: status
+  retries: 10
+  delay: 3
+  until: status is succeeded
+  become: true
+  when: ansible_distribution == 'Ubuntu' and ansible_distribution_major_version | int >= 26
+
+- name: Jenkins Signed Repository
+  apt_repository:
+    repo: "{{ jenkins_deb_repo_url | regex_replace('^deb ', 'deb [signed-by=/etc/apt/keyrings/jenkins.asc] ') }}"
+    update_cache: true
+    state: present
+  register: status
+  retries: 10
+  delay: 3
+  until: status is succeeded
+  become: true
+  when: ansible_distribution == 'Ubuntu' and ansible_distribution_major_version | int >= 26
