@@ -36,3 +36,4 @@
       file:
         state: absent
         path: '{{ jenkins2_home_directory }}/{{ jenkins2_jcasc_directory }}/jenkins.yml'
+  become: true
