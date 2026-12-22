@@ -103,18 +103,6 @@
     msg: "The version of the jenkins is {{ ansible_facts.packages['jenkins'][0].version }}"
   when: "'jenkins' in ansible_facts.packages"
 
-- name: Apply Jenkins configuration file
-  template:
-    src: 'jenkins_system_config/{{ ansible_os_family }}_configuration.j2'
-    dest: '{{ jenkins_config_service_path }}'
-    owner: root
-    group: root
-    mode: 0644
-    backup: true
-  become: true
-  notify:
-    - Restart Jenkins
-
 - name: Jenkins confuguration
   include_tasks: '{{ platform }}'
   with_first_found:
@@ -191,19 +179,6 @@
 - include_tasks: configure_ssh_keys.yml
   when: jenkins2_ssh_keys_slave_group_exist and jenkins2_ssh_keys_generate and
     jenkins_was_installed is defined and jenkins_was_installed is changed
-
-- name: Apply Jenkins configuration file and check HTTPS
-  template:
-    src: 'jenkins_system_config/{{ ansible_os_family }}_configuration.j2'
-    dest: /etc/{{ (ansible_os_family == "Debian") | ternary('default','sysconfig') }}/jenkins
-    owner: root
-    group: root
-    mode: 0644
-    backup: true
-  become: true
-  notify:
-    - Restart Jenkins with HTTPS
-  when: jenkins2_https_enabled | bool
 
 - name: Apply Jenkins systemd configuration file and check HTTPS
   template:
