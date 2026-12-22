@@ -91,6 +91,7 @@
     state: present
   register: jenkins_was_installed
   until: jenkins_was_installed is succeeded
+  retries: 10
   become: true
 
 - name: Gather package facts
