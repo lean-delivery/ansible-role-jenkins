@@ -51,25 +51,15 @@ Requirements
      default: `admin`
   - `jenkins2_home_directory` - Directory where Jenkins store its configuration and working files (checkouts, build reports, artifacts, ...)   
      default: `/var/lib/jenkins`
-# Jenkins configuration parameters: used in /etc/sysconfig/jenkins or in /etc/default/jenkins
-  - `jenkins2_config_java_cmd` - Java executable to run Jenkins   
-     default: `''`
+# Jenkins configuration parameters: used in /etc/systemd/system/jenkins.service (written only when `jenkins2_https_enabled` is true)
   - `jenkins2_config_java_options` - Options to pass to java when running Jenkins.   
      default: `-Djava.awt.headless=true -Djenkins.install.runSetupWizard=false -Dmail.smtp.starttls.enable='true' -Dhudson.slaves.WorkspaceList=_`
   - `jenkins2_config_http_port` - Port Jenkins is listening on.   
      default: `8080`
   - `jenkins2_config_listen_address` - IP address Jenkins listens on for HTTP requests. Default is all interfaces (0.0.0.0).   
      default: `''`
-  - `jenkins2_config_debug_level` - Debug level for logs -- the higher the value, the more verbose. 5 is INFO.   
-     default: `5`
   - `jenkins2_config_enable_access_log` - Whether to enable access logging or not.   
      default: `no`
-  - `jenkins2_config_handler_max` - Maximum number of HTTP worker threads.   
-     default: `100`
-  - `jenkins2_config_handler_idle` - Maximum number of idle HTTP worker threads.   
-     default: `20`
-  - `jenkins2_config_args` - Pass arbitrary arguments to Jenkins. Full option list: java -jar jenkins.war --help   
-     default: `''`
 # Enable HTTPS
   - `jenkins2_https_enabled` - Use or not use secure connection.   
      default: `true`
