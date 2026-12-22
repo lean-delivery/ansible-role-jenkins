@@ -12,6 +12,7 @@ jenkins_requirements:
   - lsof
   - unzip
   - openssl
+  - fontconfig
 
 jenkins_python_packages:
   - python{{ ansible_facts.python.version.major }}-pyOpenSSL
