@@ -129,10 +129,14 @@
 - include_tasks: install_plugins.yml
   when: jenkins_was_installed is defined | bool
 
-- include_tasks: configure_jcasc/jenkins_casc.yml
+- include_tasks:
+    file: configure_jcasc/jenkins_casc.yml
+    apply:
+      tags: do_jcasc
   when:
     - jenkins2_configure_by_casc | bool
     - not jenkins2_configure_by_groovy | bool
+  tags: do_jcasc
 
 - name: Configure plugins use groovy
   block:
