@@ -5,6 +5,7 @@
       java_distribution: zulu
       java_major_version: 21
     - role: ansible-role-jenkins
+      jenkins2_seed_job_enable: true
       jenkins2_jcasc_config:
         credentials:
           system:
