@@ -180,6 +180,16 @@
   when: jenkins2_ssh_keys_slave_group_exist and jenkins2_ssh_keys_generate and
     jenkins_was_installed is defined and jenkins_was_installed is changed
 
+- name: Create Jenkins log directory
+  file:
+    path: /var/log/jenkins
+    state: directory
+    owner: '{{ jenkins2_user }}'
+    group: '{{ jenkins2_user }}'
+    mode: 0755
+  become: true
+  when: jenkins2_https_enabled | bool
+
 - name: Apply Jenkins systemd configuration file and check HTTPS
   template:
     src: 'jenkins_system_config/jenkins.service'
