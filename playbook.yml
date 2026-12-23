@@ -1,5 +1,8 @@
 - name: Install and Configure Jenkins
   hosts: localhost
+  vars:
+    # the role installs python libraries as OS packages, so modules must run with the system python
+    ansible_python_interpreter: /usr/bin/python3
   roles:
     - role: lean_delivery.java
       java_distribution: zulu
