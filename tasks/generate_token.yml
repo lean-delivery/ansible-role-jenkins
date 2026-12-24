@@ -1,0 +1,21 @@
+---
+# included file
+- name: Generate API token for CLI user
+  jenkins_script:
+    url: '{{ jenkins2_config_proto }}://{{ jenkins2_host_address }}:{{ jenkins2_config_http_port }}'
+    script: '{{ lookup("template", "jenkins_system_config/generate_token.groovy.j2") }}'
+    user: '{{ jenkins2_cli_username }}'
+    password: '{{ jenkins2_cli_password }}'
+    validate_certs: false
+    timeout: 120
+  register: jenkins2_token_result
+  failed_when: "'TOKEN:' not in jenkins2_token_result.output | default('')"
+  # the token of the previous run is revoked, so the number of tokens stays the same
+  changed_when: false
+  no_log: true
+
+- name: Use API token instead of password
+  ansible.builtin.set_fact:
+    jenkins2_cli_password: "{{ jenkins2_token_result.output | regex_search('TOKEN:(\\w+)', '\\1') | first }}"
+  no_log: true
+  when: not ansible_check_mode

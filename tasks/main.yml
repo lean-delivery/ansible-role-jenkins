@@ -192,6 +192,8 @@
     - jenkins2_configure_by_groovy | bool
     - not jenkins2_configure_by_casc | bool
 
+- include_tasks: generate_token.yml
+
 - include_tasks: add_new_jobs.yml
   when: jenkins2_seed_job_enable | bool
 

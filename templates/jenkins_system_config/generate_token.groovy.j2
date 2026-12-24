@@ -1,0 +1,15 @@
+import hudson.model.User
+import jenkins.security.ApiTokenProperty
+
+def tokenName = 'ansible-role-jenkins'
+def user = User.getById('{{ jenkins2_cli_username }}', false)
+def tokenProperty = user.getProperty(ApiTokenProperty.class)
+
+tokenProperty.tokenStore.getTokenListSortedByName()
+    .findAll { it.name == tokenName }
+    .each { tokenProperty.tokenStore.revokeToken(it.uuid) }
+
+def result = tokenProperty.tokenStore.generateNewToken(tokenName)
+user.save()
+
+println 'TOKEN:' + result.plainValue
