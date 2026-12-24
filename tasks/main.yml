@@ -103,6 +103,31 @@
     msg: "The version of the jenkins is {{ ansible_facts.packages['jenkins'][0].version }}"
   when: "'jenkins' in ansible_facts.packages"
 
+- name: Create Jenkins log directory
+  file:
+    path: /var/log/jenkins
+    state: directory
+    owner: '{{ jenkins2_user }}'
+    group: '{{ jenkins2_user }}'
+    mode: 0755
+  become: true
+  when: jenkins2_https_enabled | bool
+
+- name: Apply Jenkins systemd configuration file and check HTTPS
+  template:
+    src: 'jenkins_system_config/jenkins.service'
+    dest: "{{ item }}"
+    owner: root
+    group: root
+    mode: 0644
+    backup: true
+  loop:
+    - /etc/systemd/system/jenkins.service
+  become: true
+  notify:
+    - Restart Jenkins with HTTPS
+  when: jenkins2_https_enabled | bool
+
 - name: Jenkins confuguration
   include_tasks: '{{ platform }}'
   with_first_found:
@@ -179,28 +204,3 @@
 - include_tasks: configure_ssh_keys.yml
   when: jenkins2_ssh_keys_slave_group_exist and jenkins2_ssh_keys_generate and
     jenkins_was_installed is defined and jenkins_was_installed is changed
-
-- name: Create Jenkins log directory
-  file:
-    path: /var/log/jenkins
-    state: directory
-    owner: '{{ jenkins2_user }}'
-    group: '{{ jenkins2_user }}'
-    mode: 0755
-  become: true
-  when: jenkins2_https_enabled | bool
-
-- name: Apply Jenkins systemd configuration file and check HTTPS
-  template:
-    src: 'jenkins_system_config/jenkins.service'
-    dest: "{{ item }}"
-    owner: root
-    group: root
-    mode: 0644
-    backup: true
-  loop:
-    - /etc/systemd/system/jenkins.service
-  become: true
-  notify:
-    - Restart Jenkins with HTTPS
-  when: jenkins2_https_enabled | bool
