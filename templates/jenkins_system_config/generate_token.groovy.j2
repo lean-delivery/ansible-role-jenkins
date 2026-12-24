@@ -1,16 +1,15 @@
-import hudson.model.*
-import jenkins.model.*
-import jenkins.security.*
-import jenkins.security.apitoken.*
+import hudson.model.User
+import jenkins.security.ApiTokenProperty
 
-import java.io.File 
+def tokenName = 'ansible-role-jenkins'
+def user = User.getById('{{ jenkins2_cli_username }}', false)
+def tokenProperty = user.getProperty(ApiTokenProperty.class)
 
-def userName = '{{ jenkins2_cli_username }}'
-def tokenName = '{{ jenkins2_cli_username }}'
+tokenProperty.tokenStore.getTokenListSortedByName()
+    .findAll { it.name == tokenName }
+    .each { tokenProperty.tokenStore.revokeToken(it.uuid) }
 
-def user = User.get(userName, false)
-def apiTokenProperty = user.getProperty(ApiTokenProperty.class)
-def result = apiTokenProperty.tokenStore.generateNewToken(tokenName)
+def result = tokenProperty.tokenStore.generateNewToken(tokenName)
 user.save()
 
-def tokenFile = new File("/tmp/token.yml").text = 'jenkins2_cli_password: '+result.plainValue
+println 'TOKEN:' + result.plainValue
