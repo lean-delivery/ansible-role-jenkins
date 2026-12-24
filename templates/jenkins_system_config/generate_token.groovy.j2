@@ -1,0 +1,16 @@
+import hudson.model.*
+import jenkins.model.*
+import jenkins.security.*
+import jenkins.security.apitoken.*
+
+import java.io.File 
+
+def userName = '{{ jenkins2_cli_username }}'
+def tokenName = '{{ jenkins2_cli_username }}'
+
+def user = User.get(userName, false)
+def apiTokenProperty = user.getProperty(ApiTokenProperty.class)
+def result = apiTokenProperty.tokenStore.generateNewToken(tokenName)
+user.save()
+
+def tokenFile = new File("/tmp/token.yml").text = 'jenkins2_cli_password: '+result.plainValue

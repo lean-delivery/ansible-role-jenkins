@@ -1,0 +1,48 @@
+---
+# included file
+- name: Add unlock script directory
+  file:
+    path: '{{ jenkins2_home_directory }}/init.groovy.d'
+    owner: '{{ jenkins2_user }}'
+    group: '{{ jenkins2_user }}'
+    state: directory
+    mode: 0755
+  become: true
+
+- name: Add script to generate token
+  template:
+    src: 'jenkins_system_config/generate_token.groovy.j2'
+    dest: '{{ jenkins2_home_directory }}/init.groovy.d/basic-security.groovy'
+    owner: '{{ jenkins2_user }}'
+    group: '{{ jenkins2_user }}'
+    mode: 0744
+  become: true
+  notify:
+    - Restart Jenkins
+
+- name: Force all notified handlers to run
+  meta: flush_handlers
+
+- name: Remove script to generate token
+  file:
+    path: '{{ jenkins2_home_directory }}/init.groovy.d/basic-security.groovy'
+    state: absent
+  become: true
+  notify:
+    - Restart Jenkins
+
+- name: Force all notified handlers to run
+  meta: flush_handlers
+
+- name: Include vars of token.yml
+  ansible.builtin.include_vars:
+    file: /tmp/token.yml
+    name: token
+
+- set_fact:
+    jenkins2_cli_password: "{{ token.jenkins2_cli_password }}"
+
+- name: Delete file with token
+  file:
+    path: "/tmp/token.yml"
+    state: absent
